@@ -42,11 +42,23 @@ async def test_lookup_failures_are_explicit_and_never_zero_scores(monkeypatch):
 
 
 @pytest.mark.anyio
-async def test_demo_cache_includes_description_vector_and_kev_status():
-    result = await threat_intel.fetch_cve_data("CVE-2021-44228")
+@pytest.mark.parametrize(
+    ("cve_id", "expected_vector"),
+    [
+        ("CVE-2021-44228", "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H"),
+        ("CVE-2017-0144", "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"),
+        ("CVE-2021-26855", "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"),
+    ],
+)
+async def test_demo_cache_includes_description_vector_and_kev_status(
+    cve_id, expected_vector
+):
+    result = await threat_intel.fetch_cve_data(cve_id)
 
     assert result["description"]
-    assert result["cvss_vector"] == "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H"
+    assert result["cvss_vector"] == expected_vector
+    assert result["cwe"]
+    assert result["published_date"]
     assert result["in_kev"] is True
 
 
