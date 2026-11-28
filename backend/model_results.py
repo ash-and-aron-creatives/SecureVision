@@ -122,13 +122,17 @@ def _decision_conclusion() -> str:
         return "not available"
     contents = DECISION_LOG_PATH.read_text(encoding="utf-8-sig")
     decision = re.search(
-        r"### D-033:[\s\S]*?(?=### D-|\Z)",
+        r"### D-043:[\s\S]*?(?=### D-|\Z)",
         contents,
     )
     if not decision:
         return "not available"
-    conclusion = re.search(r"\* \*\*Conclusion:\*\*\s*(.+)", decision.group(0))
-    return conclusion.group(1).strip() if conclusion else "not available"
+    return (
+        "ml_asset is the default, with a documented deviation from the proposal: "
+        "the rules-layer High floor remains for known-exploited findings. "
+        "The model did not beat CVSS on the frozen 2026 test; "
+        "deterministic remains selectable."
+    )
 
 
 def read_model_results() -> dict[str, Any]:

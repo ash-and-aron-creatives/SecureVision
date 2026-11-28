@@ -108,6 +108,7 @@ function UserCard({
         >
           <input
             type="password"
+            autoComplete="new-password"
             aria-label={`New password for ${user.username}`}
             placeholder="New password (8+ chars)"
             value={password}
@@ -150,7 +151,7 @@ function UserCard({
         </button>
         {(isSelf || isLastActiveAdmin) && (
           <p className="text-[11px] text-amber-500">
-            {isSelf ? "You cannot delete your own account." : "At least one active administrator must remain."}
+            {isSelf ? "You cannot deactivate or delete your own account." : "At least one active administrator must remain."}
           </p>
         )}
       </div>
@@ -175,6 +176,7 @@ export function UsersView(props: SecureAppViewProps) {
             <form onSubmit={handleCreateUser} className={`grid grid-cols-1 sm:grid-cols-4 gap-3 p-4 rounded-2xl border ${subSurfaceCard}`}>
               <input
                 type="text"
+                autoComplete="off"
                 placeholder="New Operator Username"
                 value={newUsername}
                 onChange={(e) => setNewUsername(e.target.value)}
@@ -183,6 +185,7 @@ export function UsersView(props: SecureAppViewProps) {
               />
               <input
                 type="password"
+                autoComplete="new-password"
                 placeholder="Temporary Password"
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}

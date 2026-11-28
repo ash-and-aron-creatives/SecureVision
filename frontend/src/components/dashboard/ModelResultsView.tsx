@@ -40,7 +40,11 @@ export function ModelResultsView({
   const rows = data?.models ?? [];
   const prAucData = rows
     .filter((row) => row.pr_auc !== null)
-    .map((row) => ({ name: `${row.name} (${row.dataset})`, "PR-AUC": row.pr_auc }));
+    .map((row) => ({
+      name: `${row.name} (${row.dataset})`,
+      "Test 2026": row.dataset.startsWith("Test 2026") ? row.pr_auc : null,
+      "Validation 2025": row.dataset === "Validation 2025" ? row.pr_auc : null,
+    }));
   const topKData = rows
     .filter((row) => Object.keys(row.precision_at_k).length > 0)
     .map((row) => ({
@@ -116,15 +120,20 @@ export function ModelResultsView({
               <h2 className={`mb-3 text-sm font-bold ${headingColor}`}>Recorded PR-AUC</h2>
               <div className="h-72">
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={prAucData} margin={{ left: 4, right: 12, bottom: 56 }}>
+                  <BarChart data={prAucData} margin={{ top: 8, left: 56, right: 56, bottom: 112 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke={darkMode ? "#ffffff20" : "#e2e8f0"} />
-                    <XAxis dataKey="name" angle={-24} textAnchor="end" interval={0} height={72} tick={{ fill: chartColor, fontSize: 10 }} />
+                    <XAxis dataKey="name" angle={-24} textAnchor="end" interval={0} height={112} tick={{ fill: chartColor, fontSize: 10 }} />
                     <YAxis tick={{ fill: chartColor, fontSize: 10 }} />
                     <Tooltip />
-                    <Bar dataKey="PR-AUC" fill="#00B89E" radius={[5, 5, 0, 0]} />
+                    <Legend />
+                    <Bar dataKey="Test 2026" fill="#8121D7" radius={[5, 5, 0, 0]} />
+                    <Bar dataKey="Validation 2025" fill="#00B89E" radius={[5, 5, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
+              <p className={`mt-2 text-xs ${mutedText}`}>
+                Test 2026 and Validation 2025 values are not directly comparable (different base rates)
+              </p>
             </div>
           )}
 
@@ -133,15 +142,15 @@ export function ModelResultsView({
               <h2 className={`mb-3 text-sm font-bold ${headingColor}`}>Recorded precision at K</h2>
               <div className="h-72">
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={topKData} margin={{ left: 4, right: 12, bottom: 56 }}>
+                  <BarChart data={topKData} margin={{ top: 8, left: 56, right: 56, bottom: 112 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke={darkMode ? "#ffffff20" : "#e2e8f0"} />
-                    <XAxis dataKey="name" angle={-24} textAnchor="end" interval={0} height={72} tick={{ fill: chartColor, fontSize: 10 }} />
+                    <XAxis dataKey="name" angle={-24} textAnchor="end" interval={0} height={112} tick={{ fill: chartColor, fontSize: 10 }} />
                     <YAxis tick={{ fill: chartColor, fontSize: 10 }} />
                     <Tooltip />
                     <Legend />
-                    <Bar dataKey="P@50" fill="#8121D7" radius={[4, 4, 0, 0]} />
-                    <Bar dataKey="P@100" fill="#3B82F6" radius={[4, 4, 0, 0]} />
-                    <Bar dataKey="P@500" fill="#00B89E" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="P@50" name="Precision @ 50" fill="#8121D7" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="P@100" name="Precision @ 100" fill="#3B82F6" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="P@500" name="Precision @ 500" fill="#00B89E" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>

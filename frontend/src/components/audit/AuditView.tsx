@@ -14,14 +14,14 @@ export function AuditView(props: SecureAppViewProps) {
                   Immutable Security Audit Log
                 </h2>
                 <p className={`text-xs ${mutedText}`}>
-                  Cryptographically verifiable operator and backend scoring trail
+                  Append-only audit trail, enforced by the database
                 </p>
               </div>
               <button
                 onClick={exportExecutiveReport}
                 className="px-4 py-2 rounded-full text-xs font-bold bg-gradient-to-r from-[#8121D7] to-[#00B89E] text-white shadow-sm cursor-pointer"
               >
-                ↓ Download Executive Audit Report
+                ↓ Download Executive Report (PDF)
               </button>
             </div>
             <div className="space-y-2.5">
@@ -33,10 +33,14 @@ export function AuditView(props: SecureAppViewProps) {
                 >
                   <div>
                     <span className="font-extrabold text-[#00B89E] mr-2">[{log.action}]</span>
-                    <span className={`font-semibold ${headingColor}`}>{log.user}</span>
+                    <span className={`font-semibold ${headingColor}`}>
+                      {log.action === "LOGIN_FAILED" && log.user === "system" ? "anonymous" : log.user}
+                    </span>
                     <span className={`ml-2 ${mutedText}`}>{log.details}</span>
                   </div>
-                  <span className={mutedText}>{log.timestamp || "Recorded"}</span>
+                  <time className={mutedText} dateTime={log.timestamp ?? undefined} title={log.timestamp ?? undefined}>
+                    {log.timestamp ? new Date(log.timestamp).toLocaleString() : "Recorded"}
+                  </time>
                 </div>
               ))}
             </div>
