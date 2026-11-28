@@ -384,7 +384,7 @@ export default function LandingFlow() {
             Backend-Driven Vulnerability Prioritization
           </div>
           <h1 className="text-5xl md:text-7xl font-bold leading-tight mb-6 tracking-tight text-white">
-            Prioritize vulnerabilities<br/>with explainable,<br/>deterministic scoring.
+            Prioritize, triage and remediate vulnerabilities using asset context and an explained score.
           </h1>
           <p className="text-lg md:text-xl text-white/75 mb-10 max-w-xl leading-relaxed">
             SecureVision joins your scanner, asset and threat data into one ranked queue, so your team spends this week on the findings that put the business at risk.
