@@ -4,7 +4,7 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import sessionmaker
 
-from backend import auth, main
+from backend import auth, main, threat_intel
 from backend.database import Base, get_db
 from backend.models import Asset, AuditLog, Finding, User
 from backend.tests.db_helpers import create_test_engine
@@ -443,6 +443,7 @@ def test_unavailable_intelligence_returns_explicit_error_without_zero_score(
     assert intel.json()["epss"] is None
     assert intel.json()["cvss"] is None
     assert intel.json()["available"] is False
+    assert intel.json()["in_kev"] is None
     assert intel.json()["errors"] == ["EPSS lookup failed.", "NVD lookup failed."]
     assert "score" not in intel.json()
 
@@ -465,3 +466,17 @@ def test_unavailable_intelligence_returns_explicit_error_without_zero_score(
         is None
     )
     assert role_api["db"].query(AuditLog).count() == 0
+
+
+def test_demo_cache_intelligence_includes_description_vector_and_kev(role_api, monkeypatch):
+    monkeypatch.setattr(main, "fetch_cve_data", threat_intel.fetch_cve_data)
+    intel = role_api["client"].get(
+        "/intel/CVE-2021-44228",
+        headers=role_api["headers_for"]("analyst"),
+    )
+
+    assert intel.status_code == 200
+    body = intel.json()
+    assert body["description"]
+    assert body["cvss_vector"] == "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H"
+    assert body["in_kev"] is True

@@ -114,6 +114,7 @@ class IntelResponse(ResponseSchema):
     cvss_vector: str | None = None
     cwe: str | None = None
     published_date: str | None = None
+    in_kev: bool | None = None
 
 
 class MLFieldsResponse(ResponseSchema):

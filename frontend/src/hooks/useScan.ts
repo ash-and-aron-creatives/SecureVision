@@ -36,16 +36,27 @@ export function useScan(
     setIntelMessage("");
     try {
       const intel = await lookupIntel(apiRequest, token, cveId);
+      if (intel.in_kev !== null) {
+        setScanKev(intel.in_kev);
+      }
+      const kevStatusMessage = intel.in_kev === true
+        ? "KEV status loaded from the catalog or demo data"
+        : intel.in_kev === null
+        ? "KEV status unknown: set it manually (CVE catalog not loaded)"
+        : "";
       if (!intel.available || intel.cvss === null || intel.epss_percentile === null) {
         setIntelMessage(
-          `Intelligence unavailable; scores were not changed. ${intel.errors.join(" ")}`,
+          [
+            `Intelligence unavailable; scores were not changed. ${intel.errors.join(" ")}`,
+            kevStatusMessage,
+          ].filter(Boolean).join(" "),
         );
         return;
       }
       setScanCvss(String(intel.cvss));
       setScanEpss(String(intel.epss_percentile));
       setIntelMessage(
-        `Loaded CVSS ${intel.cvss}, EPSS percentile ${intel.epss_percentile}, and probability ${intel.epss} for ${intel.cve_id}.`,
+        `Loaded CVSS ${intel.cvss}, EPSS percentile ${intel.epss_percentile}, and probability ${intel.epss} for ${intel.cve_id}.${kevStatusMessage ? ` ${kevStatusMessage}` : ""}`,
       );
     } catch (lookupError) {
       setIntelMessage(

@@ -33,6 +33,7 @@ async def test_lookup_without_catalog_returns_scoring_keys_as_none(monkeypatch):
     assert result["epss"] is None
     assert result["epss_percentile"] is None
     assert result["available"] is False
+    assert result["in_kev"] is None
 
 
 @pytest.mark.anyio

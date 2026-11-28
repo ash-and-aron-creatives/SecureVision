@@ -124,6 +124,7 @@ def test_response_models_have_consistent_shapes(api, monkeypatch):
             "cvss_vector": None,
             "cwe": None,
             "published_date": None,
+            "in_kev": None,
         }
 
     monkeypatch.setattr(main, "fetch_cve_data", unavailable_intel)
@@ -142,6 +143,7 @@ def test_response_models_have_consistent_shapes(api, monkeypatch):
         "cvss_vector": None,
         "cwe": None,
         "published_date": None,
+        "in_kev": None,
     }
 
     asset_response = client.post(

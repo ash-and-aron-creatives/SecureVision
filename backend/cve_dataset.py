@@ -96,7 +96,7 @@ async def lookup_cve_intel(
         ),
         errors=errors,
         source="catalog" if catalog is not None and not missing_fields else "live",
-        in_kev=bool(catalog.get("in_kev")) if catalog is not None else False,
+        in_kev=catalog.get("in_kev") if catalog is not None else live.get("in_kev"),
     )
     return merged
 

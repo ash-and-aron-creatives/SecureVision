@@ -37,7 +37,17 @@ async def test_lookup_failures_are_explicit_and_never_zero_scores(monkeypatch):
         "cvss_vector": None,
         "cwe": None,
         "published_date": None,
+        "in_kev": None,
     }
+
+
+@pytest.mark.anyio
+async def test_demo_cache_includes_description_vector_and_kev_status():
+    result = await threat_intel.fetch_cve_data("CVE-2021-44228")
+
+    assert result["description"]
+    assert result["cvss_vector"] == "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H"
+    assert result["in_kev"] is True
 
 
 @pytest.mark.anyio

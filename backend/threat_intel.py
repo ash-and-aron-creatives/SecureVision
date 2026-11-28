@@ -10,18 +10,53 @@ DEMO_CACHE = {
         "epss": 0.99999,
         "epss_percentile": 1.0,
         "cvss": 10.0,
+        "description": (
+            "Apache Log4j2 2.0-beta9 through 2.15.0 (excluding security releases "
+            "2.12.2, 2.12.3, and 2.3.1) JNDI features used in configuration, log "
+            "messages, and parameters do not protect against attacker controlled "
+            "LDAP and other JNDI related endpoints. An attacker who can control "
+            "log messages or log message parameters can execute arbitrary code "
+            "loaded from LDAP servers when message lookup substitution is enabled. "
+            "From log4j 2.15.0, this behavior has been disabled by default. From "
+            "version 2.16.0 (along with 2.12.2, 2.12.3, and 2.3.1), this "
+            "functionality has been completely removed. Note that this "
+            "vulnerability is specific to log4j-core and does not affect log4net, "
+            "log4cxx, or other Apache Logging Services projects."
+        ),
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+        "cwe": "CWE-20",
+        "published_date": "2021-12-10 10:15:09.143",
+        "in_kev": True,
     },
     "CVE-2017-0144": {
         "cve_id": "CVE-2017-0144",
         "epss": 0.9923,
         "epss_percentile": 0.99935,
         "cvss": 8.1,
+        "description": (
+            "The SMBv1 server in Microsoft Windows Vista SP2; Windows Server 2008 "
+            "SP2 and R2 SP1; Windows 7 SP1; Windows 8.1; Windows Server 2012 Gold "
+            "and R2; Windows RT 8.1; and Windows 10 Gold, 1511, and 1607; and "
+            "Windows Server 2016 allows remote attackers to execute arbitrary code "
+            "via crafted packets, aka \"Windows SMB Remote Code Execution "
+            "Vulnerability.\" This vulnerability is different from those described "
+            "in CVE-2017-0143, CVE-2017-0145, CVE-2017-0146, and CVE-2017-0148."
+        ),
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "cwe": "NVD-CWE-noinfo",
+        "published_date": "2017-03-17 00:59:04.010",
+        "in_kev": True,
     },
     "CVE-2021-26855": {
         "cve_id": "CVE-2021-26855",
         "epss": 0.99996,
         "epss_percentile": 0.99988,
         "cvss": 9.8,
+        "description": "Microsoft Exchange Server Remote Code Execution Vulnerability",
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+        "cwe": "CWE-918",
+        "published_date": "2021-03-03 00:15:12.103",
+        "in_kev": True,
     },
 }
 
@@ -36,6 +71,7 @@ def _result(
     cvss_vector: str | None = None,
     cwe: str | None = None,
     published_date: str | None = None,
+    in_kev: bool | None = None,
 ) -> dict:
     return {
         "cve_id": cve_id,
@@ -52,6 +88,7 @@ def _result(
         "cvss_vector": cvss_vector,
         "cwe": cwe,
         "published_date": published_date,
+        "in_kev": in_kev,
     }
 
 
@@ -81,6 +118,11 @@ async def fetch_cve_data(cve_id: str) -> dict:
             cached.get("epss_percentile"),
             cached["cvss"],
             [],
+            cached.get("description"),
+            cached.get("cvss_vector"),
+            cached.get("cwe"),
+            cached.get("published_date"),
+            cached.get("in_kev"),
         )
 
     epss_score = None

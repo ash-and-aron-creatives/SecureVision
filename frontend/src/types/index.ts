@@ -200,6 +200,7 @@ export interface IntelResponse {
   cvss_vector: string | null;
   cwe: string | null;
   published_date: string | null;
+  in_kev: boolean | null;
 }
 
 export interface StatusUpdate {
