@@ -677,7 +677,7 @@ export function SecureApp({ onBackToHome }: { onBackToHome?: () => void } = {}) 
 
             <button
               onClick={exportExecutiveReport}
-              title="Download Executive Audit Report"
+              title="Download Executive Report (PDF)"
               className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors relative cursor-pointer ${
                 darkMode
                   ? "bg-[#15082E] text-white/80 hover:text-[#00E5C4] border border-white/10"

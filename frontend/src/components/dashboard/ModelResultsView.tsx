@@ -118,16 +118,16 @@ export function ModelResultsView({
           {prAucData.length > 0 && (
             <div className={`mt-5 rounded-2xl border p-4 ${darkMode ? "border-white/10 bg-white/5" : "border-slate-200 bg-white"}`}>
               <h2 className={`mb-3 text-sm font-bold ${headingColor}`}>Recorded PR-AUC</h2>
-              <div className="h-72">
+              <div style={{ height: Math.max(288, prAucData.length * 38) }}>
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={prAucData} margin={{ top: 8, left: 56, right: 56, bottom: 112 }}>
+                  <BarChart data={prAucData} layout="vertical" margin={{ top: 8, left: 0, right: 24, bottom: 12 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke={darkMode ? "#ffffff20" : "#e2e8f0"} />
-                    <XAxis dataKey="name" angle={-24} textAnchor="end" interval={0} height={112} tick={{ fill: chartColor, fontSize: 10 }} />
-                    <YAxis tick={{ fill: chartColor, fontSize: 10 }} />
+                    <XAxis type="number" tick={{ fill: chartColor, fontSize: 10 }} />
+                    <YAxis type="category" dataKey="name" width={360} interval={0} tick={{ fill: chartColor, fontSize: 10 }} />
                     <Tooltip />
                     <Legend />
-                    <Bar dataKey="Test 2026" fill="#8121D7" radius={[5, 5, 0, 0]} />
-                    <Bar dataKey="Validation 2025" fill="#00B89E" radius={[5, 5, 0, 0]} />
+                    <Bar dataKey="Test 2026" fill="#8121D7" radius={[0, 5, 5, 0]} />
+                    <Bar dataKey="Validation 2025" fill="#00B89E" radius={[0, 5, 5, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -140,17 +140,17 @@ export function ModelResultsView({
           {topKData.length > 0 && (
             <div className={`mt-5 rounded-2xl border p-4 ${darkMode ? "border-white/10 bg-white/5" : "border-slate-200 bg-white"}`}>
               <h2 className={`mb-3 text-sm font-bold ${headingColor}`}>Recorded precision at K</h2>
-              <div className="h-72">
+              <div style={{ height: Math.max(288, topKData.length * 38) }}>
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={topKData} margin={{ top: 8, left: 56, right: 56, bottom: 112 }}>
+                  <BarChart data={topKData} layout="vertical" margin={{ top: 8, left: 0, right: 24, bottom: 12 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke={darkMode ? "#ffffff20" : "#e2e8f0"} />
-                    <XAxis dataKey="name" angle={-24} textAnchor="end" interval={0} height={112} tick={{ fill: chartColor, fontSize: 10 }} />
-                    <YAxis tick={{ fill: chartColor, fontSize: 10 }} />
+                    <XAxis type="number" tick={{ fill: chartColor, fontSize: 10 }} />
+                    <YAxis type="category" dataKey="name" width={360} interval={0} tick={{ fill: chartColor, fontSize: 10 }} />
                     <Tooltip />
                     <Legend />
-                    <Bar dataKey="P@50" name="Precision @ 50" fill="#8121D7" radius={[4, 4, 0, 0]} />
-                    <Bar dataKey="P@100" name="Precision @ 100" fill="#3B82F6" radius={[4, 4, 0, 0]} />
-                    <Bar dataKey="P@500" name="Precision @ 500" fill="#00B89E" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="P@50" name="Precision @ 50" fill="#8121D7" radius={[0, 4, 4, 0]} />
+                    <Bar dataKey="P@100" name="Precision @ 100" fill="#3B82F6" radius={[0, 4, 4, 0]} />
+                    <Bar dataKey="P@500" name="Precision @ 500" fill="#00B89E" radius={[0, 4, 4, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
