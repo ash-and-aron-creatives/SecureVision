@@ -431,12 +431,6 @@ export function SecureApp({ onBackToHome }: { onBackToHome?: () => void } = {}) 
         />
       )}
 
-      {process.env.NEXT_PUBLIC_DEMO_MODE === "true" && (
-        <div className="fixed top-0 right-0 z-[60] rounded-bl-xl border-b border-l border-amber-300/30 bg-amber-950/90 px-3 py-2 text-[10px] font-extrabold tracking-wide text-amber-100 shadow-lg">
-          SYNTHETIC DEMO DATA — not real assets or findings
-        </div>
-      )}
-
       {/* LEFT SIDEBAR (Slide-Over Drawer on Phone/Tablet, Static Card on Desktop) */}
       <aside
         className={`fixed lg:static inset-y-0 left-0 z-50 w-72 lg:w-64 shrink-0 rounded-none lg:rounded-3xl p-6 flex flex-col justify-between border-r lg:border transition-transform duration-300 overflow-y-auto ${surfaceCard} ${
@@ -578,6 +572,11 @@ export function SecureApp({ onBackToHome }: { onBackToHome?: () => void } = {}) 
 
       {/* MAIN CONTENT AREA */}
       <div className="flex-1 flex flex-col gap-5 min-w-0">
+        {process.env.NEXT_PUBLIC_DEMO_MODE === "true" && (
+          <div className="relative z-10 rounded-xl border border-amber-300/30 bg-amber-950/90 px-3 py-1 text-center text-[10px] font-extrabold tracking-wide text-amber-100 shadow-sm">
+            SYNTHETIC DEMO DATA — not real assets or findings
+          </div>
+        )}
         {/* TOP SEARCH, THEME TOGGLE, EXPORT & PROFILE HEADER BAR */}
         <header className={`rounded-2xl sm:rounded-3xl px-3.5 sm:px-6 py-3 sm:py-3.5 flex items-center justify-between gap-2.5 sm:gap-4 border transition-colors duration-300 ${surfaceCard}`}>
           <div className="flex items-center gap-2.5 flex-1 min-w-0">
@@ -698,14 +697,14 @@ export function SecureApp({ onBackToHome }: { onBackToHome?: () => void } = {}) 
               </div>
               <div className="hidden sm:block leading-tight">
                 <p className={`text-sm font-bold capitalize ${headingColor}`}>{currentUser}</p>
-                <p className={`text-xs ${mutedText}`}>{role.toUpperCase()}@securevision.io</p>
+                <p className={`text-xs ${mutedText}`}>{role.toUpperCase()}</p>
               </div>
             </div>
           </div>
         </header>
 
         {actionMessage && (
-          <div role="alert" className="bg-gradient-to-r from-[#8121D7] to-[#1ABDD6] text-white px-5 py-3 rounded-2xl text-xs font-semibold flex items-center justify-between shadow-sm sv-tab-transition">
+          <div role="alert" className="relative z-20 bg-gradient-to-r from-[#8121D7] to-[#1ABDD6] text-white px-5 py-3 rounded-2xl text-xs font-semibold flex items-center justify-between shadow-sm sv-tab-transition">
             <span>{actionMessage}</span>
             <button onClick={() => setActionMessage("")} className="text-white/80 hover:text-white font-bold">✕</button>
           </div>

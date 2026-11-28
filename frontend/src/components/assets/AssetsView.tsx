@@ -116,7 +116,7 @@ export function AssetsView(props: SecureAppViewProps) {
               <input
                 type="search"
                 aria-label="Search assets by name, IP or domain, or owner"
-                placeholder="Search name, IP / domain, or owner"
+                placeholder="Search assets"
                 value={searchText}
                 onChange={(event) => setSearchText(event.target.value)}
                 className={`px-3.5 py-2 rounded-xl border text-sm ${darkMode ? "bg-[#15082E] border-white/15 text-white" : "bg-white border-slate-200"}`}

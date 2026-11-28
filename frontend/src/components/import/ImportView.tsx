@@ -3,7 +3,7 @@ import type { SecureAppViewProps } from "@/types/views";
 
 export function ImportView(props: SecureAppViewProps) {
   const {
-    activeTab, tabAnimKey, surfaceCard, headingColor, mutedText, role,
+    activeTab, tabAnimKey, surfaceCard, headingColor, mutedText, role, darkMode,
     subSurfaceCard, handleCsvPreview, setCsvFile, createMissingAssets, setCreateMissingAssets,
     dateOrder, setDateOrder,
     setImportPreview, importPreview,
@@ -32,7 +32,7 @@ export function ImportView(props: SecureAppViewProps) {
                   Supported scanner CSVs and generic CSVs with asset, CVE, and finding date columns.
                 </p>
               </div>
-              <label className={`flex items-center gap-2 text-xs ${mutedText}`}>
+              <label className={`flex items-center gap-2 text-xs ${darkMode ? "text-slate-200" : "text-slate-700"}`}>
                 <input
                   type="checkbox"
                   checked={createMissingAssets}
@@ -44,22 +44,27 @@ export function ImportView(props: SecureAppViewProps) {
                 />
                 Create missing assets (Internal, criticality 3; needs review)
               </label>
-              <label className={`flex items-center gap-2 text-xs ${mutedText}`}>
-                Day/month order:
-                <select
-                  value={dateOrder}
-                  onChange={(event) => {
-                    if (event.target.value === "dmy" || event.target.value === "mdy") {
-                      setDateOrder(event.target.value);
-                      setImportPreview(null);
-                    }
-                  }}
-                  className="px-2 py-1 rounded-lg border"
-                >
-                  <option value="dmy">DD/MM (default)</option>
-                  <option value="mdy">MM/DD</option>
-                </select>
-              </label>
+              <div className="space-y-1">
+                <label className={`flex items-center gap-2 text-xs font-medium ${darkMode ? "text-slate-200" : "text-slate-700"}`}>
+                  Day/month order:
+                  <select
+                    value={dateOrder}
+                    onChange={(event) => {
+                      if (event.target.value === "dmy" || event.target.value === "mdy") {
+                        setDateOrder(event.target.value);
+                        setImportPreview(null);
+                      }
+                    }}
+                    className={`px-2 py-1 rounded-lg border ${darkMode ? "bg-[#15082E] border-white/20 text-white" : "bg-white border-slate-300 text-slate-800"}`}
+                  >
+                    <option value="dmy">DD/MM (default)</option>
+                    <option value="mdy">MM/DD</option>
+                  </select>
+                </label>
+                <p className={`text-xs ${darkMode ? "text-slate-300" : "text-slate-600"}`}>
+                  Change the order, then click Preview CSV again.
+                </p>
+              </div>
               <button
                 type="submit"
                 className="px-6 py-3 rounded-full bg-gradient-to-r from-[#8121D7] to-[#1ABDD6] text-white font-bold text-xs shadow-md hover:scale-105 transition-all cursor-pointer"

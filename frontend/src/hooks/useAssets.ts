@@ -15,8 +15,8 @@ export function useAssets(
   const [assetAddress, setAssetAddress] = useState("");
   const [assetOwner, setAssetOwner] = useState("");
   const [assetEnvironment, setAssetEnvironment] = useState("Unknown");
-  const [assetExposure, setAssetExposure] = useState("Internet");
-  const [assetCrit, setAssetCrit] = useState("5");
+  const [assetExposure, setAssetExposure] = useState("Internal");
+  const [assetCrit, setAssetCrit] = useState("3");
   const [editingAssetId, setEditingAssetId] = useState<number | null>(null);
 
   const resetForm = () => {
@@ -25,8 +25,8 @@ export function useAssets(
     setAssetAddress("");
     setAssetOwner("");
     setAssetEnvironment("Unknown");
-    setAssetExposure("Internet");
-    setAssetCrit("5");
+    setAssetExposure("Internal");
+    setAssetCrit("3");
     setEditingAssetId(null);
   };
 

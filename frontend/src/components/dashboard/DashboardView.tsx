@@ -35,7 +35,7 @@ export function DashboardView(props: SecureAppViewProps) {
                   Dashboard
                 </h1>
                 <p className={`text-xs sm:text-sm mt-1 ${mutedText}`}>
-                  Prioritize, triage, and remediate critical vulnerabilities with deterministic precision.
+                  Prioritize, triage and remediate vulnerabilities using asset context and an explained score.
                 </p>
               </div>
               <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-2.5 shrink-0 whitespace-nowrap">
@@ -89,8 +89,7 @@ export function DashboardView(props: SecureAppViewProps) {
                   {criticalCount}
                 </div>
                 <div className="inline-flex items-center gap-1.5 text-[11px] text-pink-100 font-semibold relative z-10">
-                  <span className="px-2 py-0.5 rounded-md bg-white/20 text-white font-bold backdrop-blur-xs">24h SLA</span>
-                  <span>Weaponized / KEV active</span>
+                  <span className="px-2 py-0.5 rounded-md bg-white/20 text-white font-bold backdrop-blur-xs">Respond within 24h</span>
                 </div>
               </div>
 
@@ -113,8 +112,7 @@ export function DashboardView(props: SecureAppViewProps) {
                   {highCount}
                 </div>
                 <div className="inline-flex items-center gap-1.5 text-[11px] text-indigo-100 font-semibold relative z-10">
-                  <span className="px-2 py-0.5 rounded-md bg-white/20 text-white font-bold backdrop-blur-xs">72h SLA</span>
-                  <span>Public exploit PoC</span>
+                  <span className="px-2 py-0.5 rounded-md bg-white/20 text-white font-bold backdrop-blur-xs">Respond within 72h</span>
                 </div>
               </div>
 
@@ -137,8 +135,7 @@ export function DashboardView(props: SecureAppViewProps) {
                   {mediumCount}
                 </div>
                 <div className="inline-flex items-center gap-1.5 text-[11px] text-cyan-50 font-semibold relative z-10">
-                  <span className="px-2 py-0.5 rounded-md bg-white/20 text-white font-bold backdrop-blur-xs">14d SLA</span>
-                  <span>Scheduled patch cycle</span>
+                  <span className="px-2 py-0.5 rounded-md bg-white/20 text-white font-bold backdrop-blur-xs">Respond within 14d</span>
                 </div>
               </div>
 
@@ -161,8 +158,7 @@ export function DashboardView(props: SecureAppViewProps) {
                   {lowCount}
                 </div>
                 <div className="inline-flex items-center gap-1.5 text-[11px] text-emerald-50 font-semibold relative z-10">
-                  <span className="px-2 py-0.5 rounded-md bg-white/20 text-white font-bold backdrop-blur-xs">30d SLA</span>
-                  <span>Internal / non-exploitable</span>
+                  <span className="px-2 py-0.5 rounded-md bg-white/20 text-white font-bold backdrop-blur-xs">Respond within 30d</span>
                 </div>
               </div>
             </div>
@@ -523,12 +519,12 @@ export function DashboardView(props: SecureAppViewProps) {
                       onClick={() => { setTierFilter(row.label.toUpperCase()); switchTab("queue"); }}
                       className={`p-3 rounded-2xl border cursor-pointer transition-all ${itemSurface}`}
                     >
-                      <div className="flex items-center justify-between gap-1 mb-1.5">
+                      <div className="flex items-start justify-between gap-1 mb-1.5">
                         <span className="flex items-center gap-1.5 text-xs font-extrabold">
                           <span className={`w-2 h-2 rounded-full ${row.dot} shrink-0`}></span>
                           <span className={headingColor}>{row.label}</span>
                         </span>
-                        <span className={`text-[11px] font-bold tabular-nums whitespace-nowrap ${mutedText}`}>
+                        <span className={`min-w-0 text-[10px] leading-tight text-right font-bold tabular-nums whitespace-normal ${mutedText}`}>
                           {row.count} open / {row.tierCount} total
                         </span>
                       </div>

@@ -50,7 +50,7 @@ export function FindingsView(props: SecureAppViewProps) {
                     <th className="py-3 px-4">CVE ID</th>
                     <th className="py-3 px-4">Host / Asset</th>
                     <th className="py-3 px-4">CVSS</th>
-                    <th className="py-3 px-4">Score</th>
+                    <th className="py-3 px-4" title="1 = Low ... 4 = Critical">Tier score</th>
                     <th className="py-3 px-4">Final priority</th>
                     <th className="py-3 px-4">Action</th>
                   </tr>

@@ -86,7 +86,7 @@ export function ScanView(props: SecureAppViewProps) {
                   />
                 </div>
                 <div>
-                  <label className={`block text-xs font-bold mb-1 ${headingColor}`}>CISA KEV</label>
+                  <label className={`block text-xs font-bold mb-1 ${headingColor}`}>CISA KEV (set manually if unknown)</label>
                   <select
                     value={scanKev ? "true" : "false"}
                     onChange={(e) => setScanKev(e.target.value === "true")}
@@ -105,51 +105,51 @@ export function ScanView(props: SecureAppViewProps) {
               </button>
             </form>
             {scanResult && (
-              <section className="mt-6 rounded-2xl border border-[#00E5C4]/25 bg-[#00E5C4]/5 p-5">
-                <h3 className="text-sm font-extrabold text-[#00E5C4]">Scan result evidence</h3>
-                <dl className="mt-4 grid grid-cols-2 gap-4 text-xs">
+              <section className={`mt-6 rounded-2xl border p-5 ${darkMode ? "border-[#00E5C4]/25 bg-[#1B1230]" : "border-teal-200 bg-[#F0FDFA]"}`}>
+                <h3 className={`text-sm font-extrabold ${darkMode ? "text-[#00E5C4]" : "text-teal-800"}`}>Scan result evidence</h3>
+                <dl className={`mt-4 grid grid-cols-2 gap-4 text-xs ${darkMode ? "text-white" : "text-slate-900"}`}>
                   <div>
-                    <dt className="text-white/50">Final priority</dt>
+                    <dt className={darkMode ? "text-slate-300" : "text-slate-700"}>Final priority</dt>
                     <dd className="font-bold">{scanResult.final_priority}</dd>
                   </div>
                   <div>
-                    <dt className="text-white/50">Priority source</dt>
-                    <dd>{scanResult.priority_source}</dd>
+                    <dt className={darkMode ? "text-slate-300" : "text-slate-700"}>Priority source</dt>
+                    <dd className="font-semibold">{scanResult.priority_source}</dd>
                   </div>
                   <div>
-                    <dt className="text-white/50">ML likelihood</dt>
-                    <dd>{scanResult.ml_likelihood === null
+                    <dt className={darkMode ? "text-slate-300" : "text-slate-700"}>ML likelihood</dt>
+                    <dd className="font-semibold">{scanResult.ml_likelihood === null
                       ? "Unavailable"
                       : `${(scanResult.ml_likelihood * 100).toFixed(2)}%`}</dd>
                   </div>
                   <div>
-                    <dt className="text-white/50">ML tier</dt>
-                    <dd>{scanResult.ml_priority ?? "Unavailable"}</dd>
+                    <dt className={darkMode ? "text-slate-300" : "text-slate-700"}>ML tier</dt>
+                    <dd className="font-semibold">{scanResult.ml_priority ?? "Unavailable"}</dd>
                   </div>
                   <div>
-                    <dt className="text-white/50">Rule tier (cross-check)</dt>
-                    <dd>{scanResult.rule_priority_tier}</dd>
+                    <dt className={darkMode ? "text-slate-300" : "text-slate-700"}>Rule tier (cross-check)</dt>
+                    <dd className="font-semibold">{scanResult.rule_priority_tier}</dd>
                   </div>
                   <div>
-                    <dt className="text-white/50">Recommended action</dt>
-                    <dd>{scanResult.recommended_action}</dd>
+                    <dt className={darkMode ? "text-slate-300" : "text-slate-700"}>Recommended action</dt>
+                    <dd className="font-semibold">{scanResult.recommended_action}</dd>
                   </div>
                 </dl>
                 <div className="mt-4">
-                  <p className="text-xs font-bold text-white/70">Top 3 model factors</p>
+                  <p className={`text-xs font-bold ${darkMode ? "text-slate-200" : "text-slate-800"}`}>Top 3 model factors</p>
                   {scanResult.ml_top_reasons?.length ? (
-                    <ol className="mt-2 list-decimal list-inside space-y-1 text-xs text-white/80">
+                    <ol className={`mt-2 list-decimal list-inside space-y-1 text-xs ${darkMode ? "text-slate-100" : "text-slate-800"}`}>
                       {scanResult.ml_top_reasons.slice(0, 3).map((reason) => (
                         <li key={reason}>{reason}</li>
                       ))}
                     </ol>
                   ) : (
-                    <p className="mt-2 text-xs text-white/55">
+                    <p className={`mt-2 text-xs ${darkMode ? "text-slate-300" : "text-slate-700"}`}>
                       {scanResult.ml_unavailable_reason ?? "Unavailable"}
                     </p>
                   )}
                 </div>
-                <p className="mt-4 border-t border-white/10 pt-3 text-[11px] text-white/55">
+                <p className={`mt-4 border-t pt-3 text-[11px] ${darkMode ? "border-white/10 text-slate-300" : "border-slate-300 text-slate-700"}`}>
                   Experimental model. It did not beat CVSS on the frozen 2026 test; see Model Results.
                 </p>
               </section>
