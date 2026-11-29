@@ -27,6 +27,23 @@ function formatMetric(value: number | null): string {
   return value === null ? "not available" : value.toFixed(4);
 }
 
+function shortChartLabel(name: string, dataset: string): string {
+  const shortName = name
+    .replace(/^Logistic Regression/, "LogReg")
+    .replace(/^XGBoost/, "XGB");
+  const shortDataset = dataset === "Validation 2025"
+    ? "Val 25"
+    : dataset.includes("hindsight")
+      ? "Test hx"
+      : "Test 26";
+  const suffix = ` (${shortDataset})`;
+  const maxNameLength = 24 - suffix.length;
+
+  return shortName.length > maxNameLength
+    ? `${shortName.slice(0, maxNameLength - 3)}...${suffix}`
+    : `${shortName}${suffix}`;
+}
+
 export function ModelResultsView({
   data,
   priorityMode,
@@ -42,6 +59,7 @@ export function ModelResultsView({
     .filter((row) => row.pr_auc !== null)
     .map((row) => ({
       name: `${row.name} (${row.dataset})`,
+      shortName: shortChartLabel(row.name, row.dataset),
       "Test 2026": row.dataset.startsWith("Test 2026") ? row.pr_auc : null,
       "Validation 2025": row.dataset === "Validation 2025" ? row.pr_auc : null,
     }));
@@ -49,6 +67,7 @@ export function ModelResultsView({
     .filter((row) => Object.keys(row.precision_at_k).length > 0)
     .map((row) => ({
       name: `${row.name} (${row.dataset})`,
+      shortName: shortChartLabel(row.name, row.dataset),
       "P@50": row.precision_at_k["50"],
       "P@100": row.precision_at_k["100"],
       "P@500": row.precision_at_k["500"],
@@ -123,8 +142,8 @@ export function ModelResultsView({
                   <BarChart data={prAucData} layout="vertical" margin={{ top: 8, left: 0, right: 24, bottom: 12 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke={darkMode ? "#ffffff20" : "#e2e8f0"} />
                     <XAxis type="number" tick={{ fill: chartColor, fontSize: 10 }} />
-                    <YAxis type="category" dataKey="name" width={360} interval={0} tick={{ fill: chartColor, fontSize: 10 }} />
-                    <Tooltip />
+                    <YAxis type="category" dataKey="shortName" width={144} interval={0} tick={{ fill: chartColor, fontSize: 10 }} />
+                    <Tooltip labelFormatter={(_label, payload) => payload[0]?.payload?.name ?? _label} />
                     <Legend />
                     <Bar dataKey="Test 2026" fill="#8121D7" radius={[0, 5, 5, 0]} />
                     <Bar dataKey="Validation 2025" fill="#00B89E" radius={[0, 5, 5, 0]} />
@@ -145,8 +164,8 @@ export function ModelResultsView({
                   <BarChart data={topKData} layout="vertical" margin={{ top: 8, left: 0, right: 24, bottom: 12 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke={darkMode ? "#ffffff20" : "#e2e8f0"} />
                     <XAxis type="number" tick={{ fill: chartColor, fontSize: 10 }} />
-                    <YAxis type="category" dataKey="name" width={360} interval={0} tick={{ fill: chartColor, fontSize: 10 }} />
-                    <Tooltip />
+                    <YAxis type="category" dataKey="shortName" width={144} interval={0} tick={{ fill: chartColor, fontSize: 10 }} />
+                    <Tooltip labelFormatter={(_label, payload) => payload[0]?.payload?.name ?? _label} />
                     <Legend />
                     <Bar dataKey="P@50" name="Precision @ 50" fill="#8121D7" radius={[0, 4, 4, 0]} />
                     <Bar dataKey="P@100" name="Precision @ 100" fill="#3B82F6" radius={[0, 4, 4, 0]} />
