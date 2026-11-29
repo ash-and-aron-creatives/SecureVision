@@ -32,7 +32,7 @@ def _record(row: CVECatalog) -> dict:
         "kev_date_added": row.kev_date_added,
         "epss": row.epss,
         "percentile": row.percentile,
-        "in_kev": row.in_kev,
+        "in_kev": not _is_missing(row.kev_date_added),
     }
 
 

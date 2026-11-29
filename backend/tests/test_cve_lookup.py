@@ -6,6 +6,7 @@ from sqlalchemy.orm import sessionmaker
 from sqlalchemy.engine import make_url
 
 from backend import auth, main
+from backend.cve_dataset import lookup_catalog
 from backend.database import Base, get_db
 from backend.main import app
 from backend.models import CVECatalog, User
@@ -46,6 +47,7 @@ def test_catalog_hit_and_search(cve_client):
             cvss_score=10.0,
             cvss_vector="CVSS:2.0/AV:N",
             cwe="CWE-20",
+            kev_date_added="2025-01-02",
             epss=0.01,
             percentile=0.4,
             in_kev=False,
@@ -53,19 +55,41 @@ def test_catalog_hit_and_search(cve_client):
     )
     db.commit()
 
+    assert lookup_catalog(db, "CVE-1999-0095")["in_kev"] is True
+
     lookup = client.get("/cves/CVE-1999-0095", headers=headers)
     assert lookup.status_code == 200
     assert lookup.json()["cve_id"] == "CVE-1999-0095"
     assert lookup.json()["source"] == "catalog"
     assert lookup.json()["description"] == "Test catalog description."
+    assert lookup.json()["in_kev"] is True
 
     search = client.get("/cves?search=Test%20catalog", headers=headers)
     assert search.status_code == 200
     assert search.headers["x-cve-lookup-source"] == "catalog"
     assert search.json()[0]["source"] == "catalog"
+    assert search.json()[0]["in_kev"] is True
     assert client.get("/cves/not-a-cve", headers=headers).status_code == 422
     assert client.get("/cves?search=%20%20", headers=headers).status_code == 422
     assert client.get("/cves/CVE-1999-0095").status_code == 401
+
+
+def test_catalog_without_kev_date_is_not_kev(cve_client):
+    client, db, headers, _ = cve_client
+    db.add(
+        CVECatalog(
+            cve_id="CVE-1999-0096",
+            description="Catalog without KEV date.",
+            in_kev=True,
+        )
+    )
+    db.commit()
+
+    assert lookup_catalog(db, "CVE-1999-0096")["in_kev"] is False
+    response = client.get("/cves/CVE-1999-0096", headers=headers)
+
+    assert response.status_code == 200
+    assert response.json()["in_kev"] is False
 
 
 @pytest.mark.parametrize(
