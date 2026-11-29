@@ -66,13 +66,29 @@ async def test_complete_catalog_false_kev_does_not_call_live(monkeypatch):
     monkeypatch.setattr(
         cve_dataset,
         "lookup_catalog",
-        lambda _db, _cve_id: catalog_record(in_kev=False),
+        lambda _db, _cve_id: catalog_record(in_kev=False, kev_date_added=None),
     )
 
     result = await cve_dataset.lookup_cve_intel(None, "CVE-2025-1234", live_lookup)
 
     assert result["in_kev"] is False
     assert result["source"] == "catalog"
+
+
+@pytest.mark.anyio
+async def test_catalog_kev_date_overrides_training_label(monkeypatch):
+    async def live_lookup(_cve_id):
+        pytest.fail("Complete catalog unexpectedly called the live provider.")
+
+    monkeypatch.setattr(
+        cve_dataset,
+        "lookup_catalog",
+        lambda _db, _cve_id: catalog_record(in_kev=False),
+    )
+
+    result = await cve_dataset.lookup_cve_intel(None, "CVE-2025-1234", live_lookup)
+
+    assert result["in_kev"] is True
 
 
 @pytest.mark.anyio
@@ -90,3 +106,16 @@ async def test_optional_catalog_gaps_do_not_call_live(monkeypatch):
 
     assert result["source"] == "catalog"
     assert result["kev_date_added"] is None
+    assert result["in_kev"] is False
+
+
+@pytest.mark.anyio
+async def test_live_only_kev_status_is_preserved(monkeypatch):
+    async def live_lookup(_cve_id):
+        return {"in_kev": True}
+
+    monkeypatch.setattr(cve_dataset, "lookup_catalog", lambda _db, _cve_id: None)
+
+    result = await cve_dataset.lookup_cve_intel(None, "CVE-2025-1234", live_lookup)
+
+    assert result["in_kev"] is True

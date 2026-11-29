@@ -201,3 +201,7 @@
 ### D-049: Framework and Library Upgrades
 * **Decision:** Pin FastAPI 0.165.0, Starlette 1.10.0, Requests 2.34.2, Certifi 2026.11.20 and pytest 9.2.0; add PyJWT 2.15.1, annotated-doc 0.0.7, opentelemetry-api 1.45.2 and Pygments 2.21.0. Replace python-jose with PyJWT, removing ecdsa, rsa and pyasn1 and their advisories. Drop the unused SHAP-era packages cloudpickle, numba, llvmlite and slicer.
 * **Compatibility:** Deliberately keep scikit-learn 1.4.1.post1 because the frozen model and TF-IDF artifacts are pickles built with it. Advisory PYSEC-2024-110 concerns stop-word data exposure in TfidfVectorizer; the bundled vectorizer contains only public training text.
+
+### D-050: Runtime KEV Status and Training Label
+* **Decision:** Keep catalog `in_kev` as the D-007 training label. For runtime catalog lookups and findings, use a non-empty `kev_date_added` to determine KEV membership; a catalog record without that date is not a runtime KEV. Preserve live-provider KEV status when no catalog record exists.
+* **Rationale:** D-007 represents whether KEV addition occurred within 30 days of publication, while runtime KEV status represents current catalog membership. These are distinct values and must not be conflated.

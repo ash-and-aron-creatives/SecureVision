@@ -45,6 +45,12 @@ def _is_missing(value) -> bool:
     return value is None or (isinstance(value, str) and not value.strip())
 
 
+def _runtime_kev_status(catalog: dict | None, live: dict) -> bool | None:
+    if catalog is None:
+        return live.get("in_kev")
+    return not _is_missing(catalog.get("kev_date_added"))
+
+
 async def lookup_cve_intel(
     db: Session,
     cve_id: str,
@@ -96,7 +102,7 @@ async def lookup_cve_intel(
         ),
         errors=errors,
         source="catalog" if catalog is not None and not missing_fields else "live",
-        in_kev=catalog.get("in_kev") if catalog is not None else live.get("in_kev"),
+        in_kev=_runtime_kev_status(catalog, live),
     )
     return merged
 

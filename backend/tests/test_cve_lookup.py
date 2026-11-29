@@ -68,6 +68,88 @@ def test_catalog_hit_and_search(cve_client):
     assert client.get("/cves/CVE-1999-0095").status_code == 401
 
 
+@pytest.mark.parametrize(
+    ("cve_id", "published_date", "kev_date_added"),
+    [
+        ("CVE-2017-0144", "2017-03-14", "2022-05-03"),
+        ("CVE-2021-26855", "2021-03-02", "2021-05-03"),
+    ],
+)
+def test_intel_uses_catalog_kev_date_not_training_label(
+    cve_client, cve_id, published_date, kev_date_added
+):
+    client, db, headers, monkeypatch = cve_client
+    db.add(
+        CVECatalog(
+            cve_id=cve_id,
+            published_date=published_date,
+            description="Catalog KEV test.",
+            cvss_score=7.5,
+            cvss_vector="CVSS:3.1/AV:N",
+            cwe="CWE-79",
+            kev_date_added=kev_date_added,
+            epss=0.3,
+            percentile=0.9,
+            in_kev=False,
+        )
+    )
+    db.commit()
+
+    async def fetch(_cve_id):
+        pytest.fail("Complete catalog unexpectedly called the live provider.")
+
+    monkeypatch.setattr(main, "fetch_cve_data", fetch)
+    response = client.get(f"/intel/{cve_id}", headers=headers)
+
+    assert response.status_code == 200
+    assert response.json()["in_kev"] is True
+
+
+def test_intel_catalog_without_kev_date_is_not_kev(cve_client, monkeypatch):
+    client, db, headers, _ = cve_client
+    db.add(
+        CVECatalog(
+            cve_id="CVE-2025-7890",
+            description="Catalog non-KEV test.",
+            cvss_score=7.5,
+            epss=0.3,
+            percentile=0.9,
+            in_kev=True,
+        )
+    )
+    db.commit()
+
+    async def fetch(_cve_id):
+        pytest.fail("Complete catalog unexpectedly called the live provider.")
+
+    monkeypatch.setattr(main, "fetch_cve_data", fetch)
+    response = client.get("/intel/CVE-2025-7890", headers=headers)
+
+    assert response.status_code == 200
+    assert response.json()["in_kev"] is False
+
+
+def test_intel_without_catalog_preserves_live_kev_status(cve_client, monkeypatch):
+    client, db, headers, _ = cve_client
+
+    async def fetch(cve_id):
+        return {
+            "cve_id": cve_id,
+            "cvss": 7.5,
+            "epss": 0.3,
+            "epss_percentile": 0.9,
+            "available": True,
+            "in_kev": True,
+        }
+
+    monkeypatch.setattr(main, "fetch_cve_data", fetch)
+    response = client.get("/intel/CVE-2025-7891", headers=headers)
+
+    assert response.status_code == 200
+    assert response.json()["in_kev"] is True
+    assert db.query(CVECatalog).filter_by(cve_id="CVE-2025-7891").first() is None
+
+
 def test_catalog_miss_falls_back_to_live_provider_and_caches(cve_client):
     client, db, headers, monkeypatch = cve_client
     calls = []
