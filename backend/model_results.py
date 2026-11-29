@@ -127,12 +127,12 @@ def _decision_conclusion() -> str:
     )
     if not decision:
         return "not available"
-    return (
-        "ml_asset is the default, with a documented deviation from the proposal: "
-        "the rules-layer High floor remains for known-exploited findings. "
-        "The model did not beat CVSS on the frozen 2026 test; "
-        "deterministic remains selectable."
+    conclusion = re.search(
+        r"^\* \*\*Conclusion:\*\*\s*(.+?)\s*$",
+        decision.group(),
+        re.MULTILINE,
     )
+    return conclusion.group(1) if conclusion else "not available"
 
 
 def read_model_results() -> dict[str, Any]:

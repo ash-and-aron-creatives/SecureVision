@@ -1,5 +1,6 @@
 import json
 
+from backend import model_results
 from backend.model_results import (
     HISTORICAL_COMPARISON_PATH,
     OFFLINE_COMPARISON_PATH,
@@ -75,3 +76,15 @@ def test_offline_validation_comparison_exposes_all_models_and_metrics():
         )
         for source in result["source_files"]
     )
+
+
+def test_decision_conclusion_is_read_from_d043(tmp_path, monkeypatch):
+    decision_log = tmp_path / "Decision_Log.md"
+    decision_log.write_text(
+        "### D-043: Results\n* **Conclusion:** Read from the decision log.\n"
+        "### D-044: Other decision\n* **Conclusion:** Ignore this line.\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(model_results, "DECISION_LOG_PATH", decision_log)
+
+    assert model_results._decision_conclusion() == "Read from the decision log."
