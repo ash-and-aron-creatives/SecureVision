@@ -213,12 +213,21 @@ database port.
 
 Alembic owns every schema change. The one-shot Compose `migrate` service runs
 `alembic upgrade head` with the owner URL and completes before the API starts.
-`docker-entrypoint.sh` does not run migrations; `python init_db.py` only
-bootstraps the administrator through the app URL. The migrations create the current models,
+By default, the entrypoint skips migrations; set `RUN_MIGRATIONS=true` to run
+them at startup. `python init_db.py` only bootstraps the administrator through
+the app URL. The migrations create the current models,
 audit-log UPDATE/DELETE/TRUNCATE triggers, uniqueness constraints, and
 least-privilege app grants and final-priority fields. Alembic uses
 `MIGRATION_DATABASE_URL` in the migration service; the backend receives only
 the app-role `DATABASE_URL`.
+
+## Deploying on Render + Neon
+
+- Configure Render's Docker service with `DATABASE_URL` for the app role and `MIGRATION_DATABASE_URL` for the migration role.
+- Set `RUN_MIGRATIONS=true` to apply Alembic migrations at startup, before any optional demo seed.
+- Set `SECUREVISION_DEMO_MODE=true` only if you want synthetic demo data.
+- Render supplies `PORT`; the entrypoint uses it, defaulting to `8000`.
+
 Migration `0003` refuses to proceed if case-insensitive asset-name duplicates
 or duplicate `(asset_id, cve_id)` findings exist. It reports each conflict and
 points to `scripts/dedupe_postgres.py`; that manual-only script takes a
